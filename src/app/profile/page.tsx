@@ -1,0 +1,18 @@
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import { redirect } from "next/navigation";
+
+export default async function ProfileRedirectPage() {
+  const session = await getServerSession(authOptions);
+  
+  if (!session) {
+    redirect("/?auth=login");
+  }
+
+  const username = (session.user as any).username;
+  if (username) {
+    redirect(`/profile/${username}`);
+  }
+
+  redirect("/");
+}
