@@ -4,6 +4,7 @@ import "./globals.css";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Widgets } from "@/components/layout/Widgets";
 import { NextAuthProvider } from "@/components/providers/NextAuthProvider";
+import { Suspense } from "react";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -24,7 +25,9 @@ export default function RootLayout({
           <div className="max-w-[1300px] mx-auto flex min-h-screen">
             {/* Sidebar Column */}
             <div className="w-20 xl:w-64 shrink-0">
-              <Sidebar />
+              <Suspense fallback={null}>
+                <Sidebar />
+              </Suspense>
             </div>
 
             {/* Main Content Column */}
